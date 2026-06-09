@@ -2,7 +2,7 @@
 
 ## Problem
 
-Some TIFF images are exported without an embedded ICC profile even though their pixels already target a specific color space and transfer function. Cinema-camera still workflows make this visible: a RED V-RAPTOR X frame grabbed through DaVinci Resolve may be rendered as Display P3-D65 with ST 2084/PQ transfer, while the TIFF remains untagged. Generic photo processors may then render it as a flat or gray image.
+Some TIFF images are exported without an embedded ICC profile even though their pixels already target a specific color space and transfer function. Cinema-camera still workflows make this visible: a RED V-RAPTOR X frame grabbed through DaVinci Resolve may be rendered for BT.2100 PQ HDR output, while the TIFF remains untagged. Generic photo processors may then render it as a flat, gray, or subtly color-shifted image.
 
 ## Users
 
@@ -11,7 +11,7 @@ The primary user is a photographer, video creator, or cinematographer who has a 
 ## Requirements
 
 - Provide a CLI that embeds a supplied ICC profile into a TIFF file.
-- Bundle a Display P3-D65 PQ ICC profile for the default workflow.
+- Bundle a BT.2100 PQ ICC profile for the default HDR TIFF workflow.
 - Keep the operation explicit: input TIFF, output TIFF, optional profile path.
 - Treat the bundled profile as the default whenever the user asks to apply an ICC profile without specifying another one.
 - Provide an inspect command to verify whether a TIFF has embedded ICC bytes.

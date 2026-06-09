@@ -11,7 +11,7 @@ tiff-icc input.tiff output.tiff [--profile profile.icc] [--overwrite]
 tiff-icc inspect input.tiff
 ```
 
-The default profile is `assets/profiles/Display-P3-D65-PQ-Display-Full.icc`. The `--profile` switch is the only override mechanism; there is no environment-based profile selection.
+The default profile is `assets/profiles/BT2100-PQ-Display-Full.icc`. The `--profile` switch is the only override mechanism; there is no environment-based profile selection.
 
 ## Error Handling
 
@@ -19,7 +19,7 @@ The CLI returns exit code `2` for expected user errors such as missing input, mi
 
 ## Boundary
 
-The tool tags image data. It assumes the TIFF pixels are already encoded for the target profile. In the cinema still example, Resolve produced Display P3-D65 PQ pixels and the missing piece is the embedded profile tag.
+The tool tags image data. It assumes the TIFF pixels are already encoded for the target profile. In the cinema still example, Resolve produced BT.2100 PQ HDR pixels and the missing piece is the embedded profile tag.
 
 ## Future Options
 

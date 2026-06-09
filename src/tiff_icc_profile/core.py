@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image, UnidentifiedImageError
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_PROFILE_PATH = PROJECT_ROOT / "assets" / "profiles" / "Display-P3-D65-PQ-Display-Full.icc"
+DEFAULT_PROFILE_PATH = PROJECT_ROOT / "assets" / "profiles" / "BT2100-PQ-Display-Full.icc"
 
 
 @dataclass(frozen=True)

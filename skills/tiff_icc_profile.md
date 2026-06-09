@@ -2,9 +2,9 @@
 
 ## Purpose
 
-Use this skill whenever a user has a TIFF and wants to apply or embed an ICC profile. The default operation uses the bundled Display P3-D65 PQ profile. Use `--profile` only when the user explicitly provides another ICC file.
+Use this skill whenever a user has a TIFF and wants to apply or embed an ICC profile. The default operation uses the bundled BT.2100 PQ profile. Use `--profile` only when the user explicitly provides another ICC file.
 
-Cinema-camera stills from DaVinci Resolve are a common example, especially Display P3-D65 with ST 2084/PQ transfer.
+Cinema-camera stills from DaVinci Resolve are a common example, especially BT.2100 PQ HDR TIFF exports.
 
 ## When To Use
 

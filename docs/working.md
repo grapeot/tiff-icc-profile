@@ -2,6 +2,12 @@
 
 ## Changelog
 
+### 2026-06-08
+
+- Replaced the previous Display P3-D65 PQ bundled profile with the verified `BT2100-PQ-Display-Full.icc` profile because the earlier profile caused a slight color shift in the RED / DaVinci HDR TIFF workflow.
+- Updated the default profile path and documentation to describe the bundled profile as BT.2100 PQ.
+- Validation passed: `python -m pytest -v` passed with 5 tests, and the bundled profile is 7280 bytes.
+
 ### 2026-05-24
 
 - Created the scaffold for the TIFF ICC profile CLI.

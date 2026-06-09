@@ -1,10 +1,10 @@
 # TIFF ICC Profile Tool
 
-Some TIFF images are exported without an embedded ICC profile even though their pixel values already assume a specific color space and transfer function. Cinema-camera still workflows are a common case: a RED V-RAPTOR X frame grabbed through DaVinci Resolve may be rendered as Display P3-D65 with ST 2084/PQ transfer, but the exported TIFF can still be untagged. Generic photo tools then open the file as an unprofiled image, which makes it look flat or gray.
+Some TIFF images are exported without an embedded ICC profile even though their pixel values already assume a specific color space and transfer function. Cinema-camera still workflows are a common case: a RED V-RAPTOR X frame grabbed through DaVinci Resolve may be rendered for BT.2100 PQ HDR output, but the exported TIFF can still be untagged. Generic photo tools then open the file as an unprofiled image, which makes it look flat, gray, or subtly color shifted.
 
-This project provides a small CLI that copies a TIFF and embeds a supplied ICC profile. It ships with a bundled `Display-P3-D65-PQ-Display-Full.icc` profile for the cinema still workflow described above, while keeping the tool general enough for any TIFF that needs an explicit ICC tag.
+This project provides a small CLI that copies a TIFF and embeds a supplied ICC profile. It ships with a bundled `BT2100-PQ-Display-Full.icc` profile for the cinema still workflow described above, while keeping the tool general enough for any TIFF that needs an explicit ICC tag.
 
-Use this tool whenever you have a TIFF and want to apply an ICC profile to it. By default, the CLI embeds the bundled Display P3-D65 PQ profile. Use `--profile` only when you want to override that default with another ICC file.
+Use this tool whenever you have a TIFF and want to apply an ICC profile to it. By default, the CLI embeds the bundled BT.2100 PQ profile. Use `--profile` only when you want to override that default with another ICC file.
 
 ## Install
 
