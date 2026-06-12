@@ -1,64 +1,63 @@
 # TIFF ICC Profile Tool
 
-Some TIFF images are exported without an embedded ICC profile even though their pixel values already assume a specific color space and transfer function. Cinema-camera still workflows are a common case: a RED V-RAPTOR X frame grabbed through DaVinci Resolve may be rendered for BT.2100 PQ HDR output, but the exported TIFF can still be untagged. Generic photo tools then open the file as an unprofiled image, which makes it look flat, gray, or subtly color shifted.
+DaVinci Resolve can export TIFF stills whose pixels already match a specific HDR color space, but the file tag is missing or wrong. Photo apps then open them as unprofiled 8-bit images — flat, gray, or with red skin tones.
 
-This project provides a small CLI that copies a TIFF and embeds a supplied ICC profile. It ships with a bundled `BT2100-PQ-Display-Full.icc` profile for the cinema still workflow described above, while keeping the tool general enough for any TIFF that needs an explicit ICC tag.
+This CLI **embeds** an ICC profile tag without changing pixel values. It is a pitfall fix for **Gallery → Grab Still** exports. The preferred path is **Deliver → TIFF 16-bit**, which usually embeds ICC correctly and does not need this tool.
 
-Use this tool whenever you have a TIFF and want to apply an ICC profile to it. By default, the CLI embeds the bundled BT.2100 PQ profile. Use `--profile` only when you want to override that default with another ICC file.
+## DaVinci Resolve: Deliver vs Grab Still
+
+| Export path | Typical bit depth | ICC embedded | Use this CLI? |
+|-------------|-------------------|--------------|---------------|
+| **Deliver → TIFF** (In/Out single frame) | 16-bit | Yes (e.g. Display P3 + ST2084) | Usually no |
+| **Gallery → Grab Still → Export** | 8-bit | Often missing | Yes, if staying on 8-bit |
+
+Always run `tiff-icc inspect` first. See `skills/tiff_icc_profile.md` for the full decision tree.
+
+## Profile map
+
+Match **Project Settings → Color Management → Output Color Space**:
+
+| Resolve output | Bundled profile | CLI alias |
+|----------------|-----------------|-----------|
+| P3-D65 ST.2084 (e.g. 1000 nits) | `Display-P3-D65-PQ-Display-Full.icc` | `p3-pq` |
+| Rec.2020 / BT.2100 PQ | `BT2100-PQ-Display-Full.icc` | `bt2100-pq` |
+
+Tagging Rec.2020 on a P3 export causes red skin tones. Do not use `bt2100-pq` unless Output Color Space is Rec.2020 / BT.2100.
 
 ## Install
-
-Create and activate a local virtual environment, then install the package and test dependencies:
 
 ```bash
 uv venv
 source .venv/bin/activate
 uv pip install -r requirements.txt
 uv pip install -e .
-```
-
-Run the test suite:
-
-```bash
 python -m pytest -v
 ```
 
 ## Usage
 
-Embed the bundled profile into a TIFF:
-
-```bash
-tiff-icc input.tiff output.tiff
-```
-
-Override the default profile when needed:
-
-```bash
-tiff-icc input.tiff output.tiff --profile /path/to/profile.icc
-```
-
-Inspect a file without changing it:
+Inspect (check bit depth and ICC first):
 
 ```bash
 tiff-icc inspect input.tiff
 ```
 
-The wrapper script also works before editable installation:
+Embed P3-D65 PQ:
 
 ```bash
-scripts/tiff-icc input.tiff output.tiff
+tiff-icc input.tiff output.tiff --profile p3-pq
 ```
 
-## Agent Skill Installation
+Embed BT.2100 PQ:
 
-Ask a coding agent to install the root skill from `skills/tiff_icc_profile.md` into the target workspace's skill discovery chain.
+```bash
+tiff-icc input.tiff output.tiff --profile bt2100-pq
+```
 
-The installer should start from the target workspace's `AGENTS.md` or `CLAUDE.md`, follow any routing file such as `WORKSPACE.md`, and update `rules/skills/INDEX.md` or `skills/INDEX.md` if one exists. If no index exists, add a short pointer in the workspace agent instructions.
+## Agent skill
 
-## Privacy
-
-The bundled ICC file is a generic workflow asset, and tests generate temporary TIFF fixtures locally. Do not add private sample media or machine-specific paths to examples.
+Install `skills/tiff_icc_profile.md` into the target workspace skill index (`rules/skills/INDEX.md` or equivalent).
 
 ## Limitations
 
-The CLI is intentionally narrow: it embeds ICC profile bytes into TIFF files. It does not convert color spaces, change pixel values, infer DaVinci project settings, or parse `.drx` sidecar files.
+- Tags image data only; no color conversion, no `.drx` parsing, no Resolve automation.

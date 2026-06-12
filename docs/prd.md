@@ -2,20 +2,17 @@
 
 ## Problem
 
-Some TIFF images are exported without an embedded ICC profile even though their pixels already target a specific color space and transfer function. Cinema-camera still workflows make this visible: a RED V-RAPTOR X frame grabbed through DaVinci Resolve may be rendered for BT.2100 PQ HDR output, while the TIFF remains untagged. Generic photo processors may then render it as a flat, gray, or subtly color-shifted image.
+Some TIFF images are exported without an embedded ICC profile even though their pixels already target a specific color space and transfer function. DaVinci Resolve **Gallery → Grab Still** exports are the main trigger: 8-bit TIFF, often untagged, while pixels match the project Output Color Space (e.g. P3-D65 ST.2084).
 
-## Users
-
-The primary user is a photographer, video creator, or cinematographer who has a TIFF file with known image encoding but missing ICC metadata.
+Wrong ICC tags are equally harmful: embedding Rec.2020 BT.2100 PQ on a P3-D65 export causes visible color casts (red skin tones).
 
 ## Requirements
 
 - Provide a CLI that embeds a supplied ICC profile into a TIFF file.
-- Bundle a BT.2100 PQ ICC profile for the default HDR TIFF workflow.
-- Keep the operation explicit: input TIFF, output TIFF, optional profile path.
-- Treat the bundled profile as the default whenever the user asks to apply an ICC profile without specifying another one.
-- Provide an inspect command to verify whether a TIFF has embedded ICC bytes.
-- Include offline tests that generate temporary TIFF fixtures.
+- Bundle **both** P3-D65 PQ and BT.2100 PQ ICC profiles with a clear mapping to Resolve Output Color Space.
+- `inspect` must report bit depth and ICC description so agents can distinguish Deliver (16-bit, tagged) from Grab Still (8-bit, untagged).
+- Skill documentation must recommend **Deliver → TIFF 16-bit** as the primary export path.
+- Keep the operation explicit: input TIFF, output TIFF, profile path or alias.
 
 ## Non-Goals
 

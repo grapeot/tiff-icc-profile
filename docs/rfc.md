@@ -7,22 +7,17 @@ The package exposes one core operation: read profile bytes from disk, open a TIF
 ## CLI Contract
 
 ```bash
-tiff-icc input.tiff output.tiff [--profile profile.icc] [--overwrite]
+tiff-icc input.tiff output.tiff [--profile p3-pq|bt2100-pq|/path/to/profile.icc] [--overwrite]
 tiff-icc inspect input.tiff
 ```
 
-The default profile is `assets/profiles/BT2100-PQ-Display-Full.icc`. The `--profile` switch is the only override mechanism; there is no environment-based profile selection.
+Bundled profiles:
 
-## Error Handling
+- `p3-pq` → `assets/profiles/Display-P3-D65-PQ-Display-Full.icc` (P3-D65 ST.2084)
+- `bt2100-pq` → `assets/profiles/BT2100-PQ-Display-Full.icc` (Rec.2020 / BT.2100 PQ)
 
-The CLI returns exit code `2` for expected user errors such as missing input, missing profile, non-TIFF input, or existing output without `--overwrite`.
+CLI default remains `bt2100-pq` for backward compatibility. Agents must read Resolve Output Color Space and pick the alias explicitly; see `skills/tiff_icc_profile.md`.
 
 ## Boundary
 
-The tool tags image data. It assumes the TIFF pixels are already encoded for the target profile. In the cinema still example, Resolve produced BT.2100 PQ HDR pixels and the missing piece is the embedded profile tag.
-
-## Future Options
-
-- Add batch processing for a folder of stills.
-- Add sidecar-preserving metadata handling if real DaVinci TIFF exports require it.
-- Add named profile shortcuts, such as `--profile p3-pq`, if more Resolve output color spaces enter the workflow.
+The tool tags image data. It assumes the TIFF pixels are already encoded for the target profile. Resolve **Deliver** exports usually already include ICC — inspect first and skip embedding when tagged correctly.
