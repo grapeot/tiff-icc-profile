@@ -34,3 +34,5 @@ def test_cli_inspects_tiff(tmp_path: Path, capsys: CaptureFixture[str]) -> None:
     assert exit_code == 0
     assert "format=TIFF" in output
     assert "has_icc_profile=false" in output
+    assert "bits_per_sample=" in output
+    assert "file_size_bytes=" in output
